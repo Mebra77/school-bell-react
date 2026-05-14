@@ -1,0 +1,74 @@
+❌ MySQL: ECONNREFUSED — fix DB then restart (import sql/database.sql, check backend/.env)
+⚠️  Demo login enabled: use admin / admin123 until MySQL is working.
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AggregateError: 
+    at ensureWeekRows (file:///C:/Users/Student/Desktop/school-bell-react/school-bell-react/backend/src/routes/schedule.js:30:16)
+    at file:///C:/Users/Student/Desktop/school-bell-react/school-bell-react/backend/src/routes/schedule.js:73:9
+    at Layer.handle [as handle_request] (C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\route.js:149:13)
+    at requireAuth (file:///C:/Users/Student/Desktop/school-bell-react/school-bell-react/backend/src/middleware/auth.js:17:5)
+    at Layer.handle [as handle_request] (C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\index.js:284:15 {
+  code: 'ECONNREFUSED',
+  fatal: true,
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:3306
+        at createConnectionError (node:net:1678:14)
+        at afterConnectMultiple (node:net:1708:16) {
+      errno: -4078,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3306
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:3306
+        at createConnectionError (node:net:1678:14)
+        at afterConnectMultiple (node:net:1708:16) {
+      errno: -4078,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3306
+    }
+  ]
+}
+
+Node.js v24.12.0

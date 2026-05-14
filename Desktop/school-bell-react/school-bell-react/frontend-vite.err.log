@@ -1,0 +1,140 @@
+[2m2:37:05 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/schedule/0[39m
+Error: connect ECONNREFUSED 127.0.0.1:4000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+[2m2:37:05 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/schedule/0[39m
+Error: connect ECONNREFUSED 127.0.0.1:4000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+[2m7:47:58 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\src\pages\Dashboard.jsx: Unterminated JSX contents. (514:13)
+
+[0m [90m 512 |[31m
+ [90m 513 |[31m       
+[31m[1m>[22m[31m[90m 514 |[31m     [33m<[31m[33m/[31m[33mLayout[31m[33m>[31m
+ [90m     |[31m              [31m[1m^[22m[31m
+ [90m 515 |[31m   )[33m;[31m
+ [90m 516 |[31m }
+ [90m 517 |[31m[0m[39m
+  Plugin: [35mvite:react-babel[39m
+  File: [36mC:/Users/Student/Desktop/school-bell-react/school-bell-react/frontend/src/pages/Dashboard.jsx[39m:514:13
+[33m  512|  
+  513|        
+  514|      </Layout>
+     |               ^
+  515|    );
+  516|  }[39m
+      at constructor (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:365:19)
+      at JSXParserMixin.raise (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:6616:19)
+      at JSXParserMixin.jsxReadToken (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4460:20)
+      at JSXParserMixin.getTokenFromCode (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4786:12)
+      at JSXParserMixin.nextToken (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:5799:10)
+      at JSXParserMixin.next (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:5709:10)
+      at JSXParserMixin.eat (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:5713:12)
+      at JSXParserMixin.expect (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:6915:15)
+      at JSXParserMixin.jsxParseClosingElementAt (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4692:10)
+      at JSXParserMixin.jsxParseElementAt (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4707:37)
+      at JSXParserMixin.jsxParseElementAt (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4710:32)
+      at JSXParserMixin.jsxParseElement (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4761:17)
+      at JSXParserMixin.parseExprAtom (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4771:19)
+      at JSXParserMixin.parseExprSubscripts (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10848:21)
+      at C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10817:39
+      at JSXParserMixin.allowInAnd (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12443:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10817:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12510:17)
+      at JSXParserMixin.parseParenAndDistinguishExpression (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11692:28)
+      at JSXParserMixin.parseExprAtom (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11348:23)
+      at JSXParserMixin.parseExprAtom (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10848:21)
+      at JSXParserMixin.parseExpressionBase (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10801:23)
+      at C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10797:39
+      at JSXParserMixin.allowInAnd (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12438:16)
+      at JSXParserMixin.parseExpression (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10797:17)
+      at JSXParserMixin.parseReturnStatement (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:13159:28)
+      at JSXParserMixin.parseStatementContent (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12815:21)
+      at JSXParserMixin.parseStatementLike (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12784:17)
+      at JSXParserMixin.parseStatementListItem (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12764:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:13333:61)
+      at JSXParserMixin.parseBlockBody (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:13326:10)
+      at JSXParserMixin.parseBlock (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:13314:10)
+      at JSXParserMixin.parseFunctionBody (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12117:24)
+      at JSXParserMixin.parseFunctionBodyAndFinish (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12103:10)
+      at C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:13462:12
+      at JSXParserMixin.withSmartMixTopicForbiddingContext (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12420:14)
+      at JSXParserMixin.parseFunction (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:13461:10)
+[2m7:48:12 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\src\pages\Dashboard.jsx: Unterminated JSX contents. (514:13)
+
+[0m [90m 512 |[31m
+ [90m 513 |[31m       
+[31m[1m>[22m[31m[90m 514 |[31m     [33m<[31m[33m/[31m[33mLayout[31m[33m>[31m
+ [90m     |[31m              [31m[1m^[22m[31m
+ [90m 515 |[31m   )[33m;[31m
+ [90m 516 |[31m }
+ [90m 517 |[31m[0m[39m
+  Plugin: [35mvite:react-babel[39m
+  File: [36mC:/Users/Student/Desktop/school-bell-react/school-bell-react/frontend/src/pages/Dashboard.jsx[39m:514:13
+[33m  512|  
+  513|        
+  514|      </Layout>
+     |               ^
+  515|    );
+  516|  }[39m
+      at constructor (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:365:19)
+      at JSXParserMixin.raise (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:6616:19)
+      at JSXParserMixin.jsxReadToken (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4460:20)
+      at JSXParserMixin.getTokenFromCode (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4786:12)
+      at JSXParserMixin.nextToken (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:5799:10)
+      at JSXParserMixin.next (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:5709:10)
+      at JSXParserMixin.eat (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:5713:12)
+      at JSXParserMixin.expect (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:6915:15)
+      at JSXParserMixin.jsxParseClosingElementAt (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4692:10)
+      at JSXParserMixin.jsxParseElementAt (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4707:37)
+      at JSXParserMixin.jsxParseElementAt (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4710:32)
+      at JSXParserMixin.jsxParseElement (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4761:17)
+      at JSXParserMixin.parseExprAtom (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4771:19)
+      at JSXParserMixin.parseExprSubscripts (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10848:21)
+      at C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10817:39
+      at JSXParserMixin.allowInAnd (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12443:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10817:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12510:17)
+      at JSXParserMixin.parseParenAndDistinguishExpression (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11692:28)
+      at JSXParserMixin.parseExprAtom (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11348:23)
+      at JSXParserMixin.parseExprAtom (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:4776:20)
+      at JSXParserMixin.parseExprSubscripts (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11098:23)
+      at JSXParserMixin.parseUpdate (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11083:21)
+      at JSXParserMixin.parseMaybeUnary (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:11063:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10916:61)
+      at JSXParserMixin.parseExprOps (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10921:23)
+      at JSXParserMixin.parseMaybeConditional (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10898:23)
+      at JSXParserMixin.parseMaybeAssign (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10848:21)
+      at JSXParserMixin.parseExpressionBase (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10801:23)
+      at C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10797:39
+      at JSXParserMixin.allowInAnd (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12438:16)
+      at JSXParserMixin.parseExpression (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:10797:17)
+      at JSXParserMixin.parseReturnStatement (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:13159:28)
+      at JSXParserMixin.parseStatementContent (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12815:21)
+      at JSXParserMixin.parseStatementLike (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12784:17)
+      at JSXParserMixin.parseStatementListItem (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12764:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:13333:61)
+      at JSXParserMixin.parseBlockBody (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:13326:10)
+      at JSXParserMixin.parseBlock (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:13314:10)
+      at JSXParserMixin.parseFunctionBody (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12117:24)
+      at JSXParserMixin.parseFunctionBodyAndFinish (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12103:10)
+      at C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:13462:12
+      at JSXParserMixin.withSmartMixTopicForbiddingContext (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:12420:14)
+      at JSXParserMixin.parseFunction (C:\Users\Student\Desktop\school-bell-react\school-bell-react\frontend\node_modules\@babel\parser\lib\index.js:13461:10)

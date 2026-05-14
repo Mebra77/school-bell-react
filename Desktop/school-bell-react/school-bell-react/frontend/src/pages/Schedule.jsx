@@ -10,7 +10,21 @@ export default function Schedule() {
   const [msg, setMsg] = useState('');
   const [copyFrom, setCopyFrom] = useState(0);
 
-  const load = () => api('/api/schedule').then(setWeek);
+  const load = () =>
+    api('/api/schedule')
+      .then(setWeek)
+      .catch(() => {
+        setWeek(
+          Array.from({ length: 7 }, (_, day) => ({
+            day,
+            day_name: DAYS[day],
+            schedule_id: null,
+            enabled: day < 5,
+            entries: [],
+          })),
+        );
+        setMsg('Could not load schedule (is the API running on port 4000?)');
+      });
   useEffect(() => { load(); }, []);
 
   const day = week[active];

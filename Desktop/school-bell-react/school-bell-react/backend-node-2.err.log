@@ -1,0 +1,99 @@
+❌ MySQL: ECONNREFUSED — fix DB then restart (import sql/database.sql, check backend/.env)
+⚠️  Demo login enabled: use admin / admin123 until MySQL is working.
+[auth] DEV_LOGIN_WITHOUT_DB: database error — issuing demo token. Details: 
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET / — MySQL unavailable, returning empty week
+[special-days] GET / — MySQL unavailable, returning []
+[schedule] GET / — MySQL unavailable, returning empty week
+[special-days] GET / — MySQL unavailable, returning []
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] PUT /:dayOfWeek - MySQL unavailable
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[auth] DEV_LOGIN_WITHOUT_DB: database error — issuing demo token. Details: Table 'school_bell_system.users' doesn't exist in engine
+[schedule] GET / Error: Table 'school_bell_system.weekly_schedules' doesn't exist in engine
+    at ensureWeekRows (file:///C:/Users/Student/Desktop/school-bell-react/school-bell-react/backend/src/routes/schedule.js:30:16)
+    at file:///C:/Users/Student/Desktop/school-bell-react/school-bell-react/backend/src/routes/schedule.js:40:11
+    at Layer.handle [as handle_request] (C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\route.js:149:13)
+    at requireAuth (file:///C:/Users/Student/Desktop/school-bell-react/school-bell-react/backend/src/middleware/auth.js:17:5)
+    at Layer.handle [as handle_request] (C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\Student\Desktop\school-bell-react\school-bell-react\backend\node_modules\express\lib\router\index.js:284:15 {
+  code: undefined,
+  errno: 1932,
+  sqlState: '42S02',
+  sqlMessage: "Table 'school_bell_system.weekly_schedules' doesn't exist in engine",
+  sql: 'INSERT IGNORE INTO weekly_schedules (day_of_week, is_enabled) VALUES (0, 1)'
+}
+[auth] DEV_LOGIN_WITHOUT_DB: database error — issuing demo token. Details: Unknown database 'school_bell_system'
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[special-days] GET / — MySQL unavailable, returning []
+[special-days] GET / — MySQL unavailable, returning []
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET /today-with-rings — MySQL unavailable, returning empty
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week
+[schedule] GET / — MySQL unavailable, returning empty week

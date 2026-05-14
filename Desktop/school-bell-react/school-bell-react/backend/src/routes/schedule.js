@@ -1,9 +1,28 @@
 import { Router } from 'express';
 import { pool } from '../db/pool.js';
 import { requireAuth } from '../middleware/auth.js';
+import { isMysqlUnavailable } from '../lib/mysqlErrors.js';
 
 const router = Router();
 const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+function emptyWeekPayload() {
+  return Array.from({ length: 7 }, (_, day) => ({
+    day,
+    day_name: DAYS[day],
+    schedule_id: null,
+    enabled: day < 5,
+    entries: [],
+  }));
+}
+
+function todayMeta() {
+  const today = new Date();
+  return {
+    isoDate: today.toISOString().slice(0, 10),
+    dayIdx: (today.getDay() + 6) % 7,
+  };
+}
 
 // Helper: ensure each day_of_week 0..6 has a row in weekly_schedules
 async function ensureWeekRows() {
@@ -17,37 +36,47 @@ async function ensureWeekRows() {
 
 // GET /api/schedule  -> all 7 days
 router.get('/', requireAuth, async (req, res) => {
-  await ensureWeekRows();
-  const [weeks] = await pool.query('SELECT id, day_of_week, is_enabled FROM weekly_schedules ORDER BY day_of_week');
-  const result = [];
-  for (const w of weeks) {
-    const [entries] = await pool.query(
-      'SELECT id, ring_time, label, duration_seconds FROM schedule_entries WHERE schedule_id = ? ORDER BY ring_time',
-      [w.id]
-    );
-    result.push({
-      day: w.day_of_week,
-      day_name: DAYS[w.day_of_week],
-      schedule_id: w.id,
-      enabled: w.is_enabled === 1,
-      entries,
-    });
+  try {
+    await ensureWeekRows();
+    const [weeks] = await pool.query('SELECT id, day_of_week, is_enabled FROM weekly_schedules ORDER BY day_of_week');
+    const result = [];
+    for (const w of weeks) {
+      const [entries] = await pool.query(
+        'SELECT id, ring_time, label, duration_seconds FROM schedule_entries WHERE schedule_id = ? ORDER BY ring_time',
+        [w.id]
+      );
+      result.push({
+        day: w.day_of_week,
+        day_name: DAYS[w.day_of_week],
+        schedule_id: w.id,
+        enabled: w.is_enabled === 1,
+        entries,
+      });
+    }
+    res.json(result);
+  } catch (err) {
+    if (isMysqlUnavailable(err)) {
+      console.warn('[schedule] GET / — MySQL unavailable, returning empty week');
+      return res.json(emptyWeekPayload());
+    }
+    console.error('[schedule] GET /', err);
+    res.status(500).json({ error: err.message });
   }
-  res.json(result);
 });
 
 // PUT /api/schedule/:dayOfWeek  -> replace all entries + enabled flag
 router.put('/:dayOfWeek', requireAuth, async (req, res) => {
-  const day = Number(req.params.dayOfWeek);
-  if (Number.isNaN(day) || day < 0 || day > 6) return res.status(400).json({ error: 'Invalid day' });
-  const { is_enabled = true, entries = [] } = req.body || {};
-
-  await ensureWeekRows();
-  const [rows] = await pool.query('SELECT id FROM weekly_schedules WHERE day_of_week = ?', [day]);
-  const scheduleId = rows[0].id;
-
-  const conn = await pool.getConnection();
+  let conn;
   try {
+    const day = Number(req.params.dayOfWeek);
+    if (Number.isNaN(day) || day < 0 || day > 6) return res.status(400).json({ error: 'Invalid day' });
+    const { is_enabled = true, entries = [] } = req.body || {};
+
+    await ensureWeekRows();
+    const [rows] = await pool.query('SELECT id FROM weekly_schedules WHERE day_of_week = ?', [day]);
+    const scheduleId = rows[0].id;
+
+    conn = await pool.getConnection();
     await conn.beginTransaction();
     await conn.query('UPDATE weekly_schedules SET is_enabled = ? WHERE id = ?', [is_enabled ? 1 : 0, scheduleId]);
     await conn.query('DELETE FROM schedule_entries WHERE schedule_id = ?', [scheduleId]);
@@ -61,10 +90,16 @@ router.put('/:dayOfWeek', requireAuth, async (req, res) => {
     await conn.commit();
     res.json({ ok: true });
   } catch (err) {
-    await conn.rollback();
+    if (conn) await conn.rollback();
+    if (isMysqlUnavailable(err)) {
+      console.warn('[schedule] PUT /:dayOfWeek - MySQL unavailable');
+      return res.status(503).json({
+        error: 'Cannot save schedule because MySQL is not running or the database is not ready. Start MySQL and import sql/database.sql.',
+      });
+    }
     res.status(500).json({ error: err.message });
   } finally {
-    conn.release();
+    if (conn) conn.release();
   }
 });
 
@@ -107,54 +142,57 @@ router.post('/copy', requireAuth, async (req, res) => {
 
 // GET /api/schedule/today  -> today's entries (show both special and weekly)
 router.get('/today', requireAuth, async (req, res) => {
-  const today = new Date();
-  const isoDate = today.toISOString().slice(0, 10);
-  const dayIdx = (today.getDay() + 6) % 7; // JS: 0=Sun..6=Sat -> our 0=Mon..6=Sun
+  const { isoDate, dayIdx } = todayMeta();
 
-  const [special] = await pool.query(
-    'SELECT id, label, is_enabled FROM special_days WHERE calendar_date = ?',
-    [isoDate]
-  );
-
-  // Always get weekly schedule entries as base
-  const [weeklyEntries] = await pool.query(
-    `SELECT se.ring_time, se.label, se.duration_seconds
-     FROM schedule_entries se
-     JOIN weekly_schedules ws ON ws.id = se.schedule_id
-     WHERE ws.day_of_week = ? AND ws.is_enabled = 1
-     ORDER BY se.ring_time`,
-    [dayIdx]
-  );
-
-  // If there's a special day with entries, show those instead
-  if (special.length && special[0].is_enabled === 1) {
-    const [specialEntries] = await pool.query(
-      'SELECT ring_time, label, duration_seconds FROM schedule_entries WHERE special_day_id = ? ORDER BY ring_time',
-      [special[0].id]
+  try {
+    const [special] = await pool.query(
+      'SELECT id, label, is_enabled FROM special_days WHERE calendar_date = ?',
+      [isoDate]
     );
-    
-    // If special day has entries, show them; otherwise show weekly entries
-    const entriesToShow = specialEntries.length > 0 ? specialEntries : weeklyEntries;
-    
-    return res.json({
-      date: isoDate, 
-      day_name: DAYS[dayIdx],
-      special: { 
-        label: special[0].label, 
-        hasEntries: specialEntries.length > 0,
-        usingWeekly: specialEntries.length === 0
-      }, 
-      entries: entriesToShow
-    });
-  }
 
-  // No special day, show weekly entries
-  res.json({ 
-    date: isoDate, 
-    day_name: DAYS[dayIdx], 
-    special: null, 
-    entries: weeklyEntries 
-  });
+    const [weeklyEntries] = await pool.query(
+      `SELECT se.ring_time, se.label, se.duration_seconds
+       FROM schedule_entries se
+       JOIN weekly_schedules ws ON ws.id = se.schedule_id
+       WHERE ws.day_of_week = ? AND ws.is_enabled = 1
+       ORDER BY se.ring_time`,
+      [dayIdx]
+    );
+
+    if (special.length && special[0].is_enabled === 1) {
+      const [specialEntries] = await pool.query(
+        'SELECT ring_time, label, duration_seconds FROM schedule_entries WHERE special_day_id = ? ORDER BY ring_time',
+        [special[0].id]
+      );
+
+      const entriesToShow = specialEntries.length > 0 ? specialEntries : weeklyEntries;
+
+      return res.json({
+        date: isoDate,
+        day_name: DAYS[dayIdx],
+        special: {
+          label: special[0].label,
+          hasEntries: specialEntries.length > 0,
+          usingWeekly: specialEntries.length === 0,
+        },
+        entries: entriesToShow,
+      });
+    }
+
+    res.json({
+      date: isoDate,
+      day_name: DAYS[dayIdx],
+      special: null,
+      entries: weeklyEntries,
+    });
+  } catch (err) {
+    if (isMysqlUnavailable(err)) {
+      console.warn('[schedule] GET /today — MySQL unavailable, returning empty');
+      return res.json({ date: isoDate, day_name: DAYS[dayIdx], special: null, entries: [] });
+    }
+    console.error('[schedule] GET /today', err);
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // DEBUG: Get today's schedule without auth (temporary)
@@ -350,6 +388,55 @@ router.delete('/clear-all', requireAuth, async (req, res) => {
   }
 });
 
+// POST /api/schedule/entry - Add a new schedule entry
+router.post('/entry', requireAuth, async (req, res) => {
+  const { dayOfWeek, ring_time, label, duration_seconds = 5 } = req.body || {};
+  
+  if (dayOfWeek === undefined || !ring_time || !label) {
+    return res.status(400).json({ error: 'Missing required fields: dayOfWeek, ring_time, label' });
+  }
+  
+  if (dayOfWeek < 0 || dayOfWeek > 6) {
+    return res.status(400).json({ error: 'Invalid dayOfWeek (must be 0-6)' });
+  }
+
+  try {
+    await ensureWeekRows();
+    
+    // Get the schedule_id for the specified day
+    const [scheduleRows] = await pool.query(
+      'SELECT id FROM weekly_schedules WHERE day_of_week = ?',
+      [dayOfWeek]
+    );
+    
+    if (scheduleRows.length === 0) {
+      return res.status(404).json({ error: 'Schedule not found for this day' });
+    }
+    
+    const scheduleId = scheduleRows[0].id;
+    
+    // Insert the new entry
+    const [result] = await pool.query(
+      'INSERT INTO schedule_entries (schedule_id, ring_time, label, duration_seconds) VALUES (?, ?, ?, ?)',
+      [scheduleId, ring_time, label, duration_seconds]
+    );
+    
+    // Get the newly created entry
+    const [newEntry] = await pool.query(
+      'SELECT id, ring_time, label, duration_seconds FROM schedule_entries WHERE id = ?',
+      [result.insertId]
+    );
+    
+    res.json({ 
+      success: true, 
+      message: 'Schedule entry added successfully',
+      entry: newEntry[0]
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // POST /api/schedule/record-ring - Record when a bell actually rings
 router.post('/record-ring', requireAuth, async (req, res) => {
   const { entryId, ringTime } = req.body || {};
@@ -384,9 +471,7 @@ router.post('/record-ring', requireAuth, async (req, res) => {
 
 // GET /api/schedule/today-with-rings - Get today's schedule with ring status
 router.get('/today-with-rings', requireAuth, async (req, res) => {
-  const today = new Date();
-  const isoDate = today.toISOString().slice(0, 10);
-  const dayIdx = (today.getDay() + 6) % 7; // JS: 0=Sun..6=Sat -> our 0=Mon..6=Sun
+  const { isoDate, dayIdx } = todayMeta();
 
   try {
     // Get today's schedule entries
@@ -432,9 +517,19 @@ router.get('/today-with-rings', requireAuth, async (req, res) => {
       date: isoDate,
       day_name: DAYS[dayIdx],
       special: special.length ? { label: special[0].label } : null,
-      entries: entriesWithStatus
+      entries: entriesWithStatus,
     });
   } catch (err) {
+    if (isMysqlUnavailable(err)) {
+      console.warn('[schedule] GET /today-with-rings — MySQL unavailable, returning empty');
+      return res.json({
+        date: isoDate,
+        day_name: DAYS[dayIdx],
+        special: null,
+        entries: [],
+      });
+    }
+    console.error('[schedule] GET /today-with-rings', err);
     res.status(500).json({ error: err.message });
   }
 });

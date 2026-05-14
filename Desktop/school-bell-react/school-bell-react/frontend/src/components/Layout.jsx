@@ -8,7 +8,7 @@ export default function Layout({ children }) {
   return (
     <div className="container">
       <header className="header">
-        <h1>🏫 School Bell System</h1>
+        <h1>Lycee De Muhura School Bell System</h1>
         <nav className="nav">
           <NavLink to="/" end>Dashboard</NavLink>
           <NavLink to="/schedule">Schedule</NavLink>

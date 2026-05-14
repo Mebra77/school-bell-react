@@ -16,7 +16,9 @@ export default function Login() {
     e.preventDefault();
     setError(''); setBusy(true);
     try { await login(username, password); nav('/'); }
-    catch (err) { setError(err.message); }
+    catch (err) {
+      setError(err.message || 'Login failed');
+    }
     finally { setBusy(false); }
   };
 
@@ -25,7 +27,7 @@ export default function Login() {
       <div className="login-box">
         <h1>🏫 School Bell System</h1>
         <h2>Administrator Login</h2>
-        {error && <div className="alert error">{error}</div>}
+        {error && <div className="alert error" style={{ whiteSpace: 'pre-wrap' }}>{error}</div>}
         <form onSubmit={submit}>
           <div className="form-group">
             <label>Username</label>

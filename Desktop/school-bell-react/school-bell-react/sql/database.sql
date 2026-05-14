@@ -39,6 +39,15 @@ CREATE TABLE IF NOT EXISTS schedule_entries (
   FOREIGN KEY (special_day_id) REFERENCES special_days(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS bell_ring_history (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  schedule_entry_id INT NOT NULL,
+  ring_time TIME NOT NULL,
+  ring_date DATE NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (schedule_entry_id) REFERENCES schedule_entries(id) ON DELETE CASCADE
+);
+
 -- Seed: 7 weekday rows (0=Mon..6=Sun)
 INSERT IGNORE INTO weekly_schedules (day_of_week, is_enabled) VALUES
   (0,1),(1,1),(2,1),(3,1),(4,1),(5,0),(6,0);
